@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gameApp.BlackJackGameController">
+   <bottom>
+      <HBox fx:id="playHBox" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: LIGHTBLUE;" BorderPane.alignment="CENTER" />
+   </bottom>
+   <center>
+      <VBox fx:id="showHandVBox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: green;" BorderPane.alignment="CENTER" />
+   </center>
+   <right>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: ORANGE;" BorderPane.alignment="CENTER">
+         <children>
+            <VBox alignment="CENTER" prefHeight="553.0" prefWidth="200.0" spacing="30.0">
+               <children>
+                  <Button fx:id="hitButton" mnemonicParsing="false" onAction="#onHitDo" prefHeight="31.0" prefWidth="129.0" text="HIT" visible="false" />
+                  <Button fx:id="standButton" mnemonicParsing="false" onAction="#onStando" prefHeight="31.0" prefWidth="126.0" text="STAND" visible="false" />
+                  <Label fx:id="graphics" alignment="CENTER" prefHeight="21.0" prefWidth="210.0" style="-fx-background-color: LIGHTYELLOW;" text="GRAPHICS" />
+                  <Button fx:id="basicButton" mnemonicParsing="false" onAction="#onBasicDo" prefHeight="31.0" prefWidth="202.0" text="Basic" />
+                  <Button fx:id="advancedButton" mnemonicParsing="false" onAction="#onAdvancedDo" prefHeight="31.0" prefWidth="200.0" text="Advanced" />
+                  <ComboBox fx:id="numHuman" prefHeight="31.0" prefWidth="200.0" promptText="Number of players" />
+                  <ComboBox fx:id="numBot" prefHeight="31.0" prefWidth="200.0" promptText="Number of bots" />
+               </children>
+            </VBox>
+            <HBox fx:id="dealerHand" layoutY="562.0" prefHeight="138.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="562.0" />
+         </children>
+      </AnchorPane>
+   </right>
+</BorderPane>

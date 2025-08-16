@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="menu.MenuSceneController">
+   <children>
+      <BorderPane prefHeight="200.0" prefWidth="200.0">
+         <top>
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Label alignment="CENTER" layoutX="454.0" layoutY="100.0" prefHeight="200.0" prefWidth="1100.0" styleClass="topLabel" stylesheets="@MenuDes.css" text="WELCOME TO OUR GAME" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+               </children>
+            </AnchorPane>
+         </top>
+         <center>
+            <GridPane alignment="BOTTOM_CENTER" styleClass="root" stylesheets="@MenuDes.css" BorderPane.alignment="CENTER">
+              <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <AnchorPane prefHeight="598.0" prefWidth="212.0" GridPane.columnIndex="1">
+                     <children>
+                        <ImageView fitHeight="330.0" fitWidth="250.0" layoutX="1.0" layoutY="59.0">
+                           <image>
+                              <Image url="@../menuImages/BlackJack.png" />
+                           </image>
+                        </ImageView>
+                        <Button fx:id="blackjack" layoutX="71.0" layoutY="422.0" mnemonicParsing="false" onAction="#blackjack" prefHeight="50.0" prefWidth="110.0" styleClass="selectBlackjackBtn" stylesheets="@MenuDes.css" text="PLAY" textFill="WHITE" />
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3">
+                     <children>
+                        <ImageView fitHeight="330.0" fitWidth="250.0" layoutX="1.0" layoutY="60.0">
+                           <image>
+                              <Image url="@../menuImages/TienLen1.png" />
+                           </image>
+                        </ImageView>
+                        <Button fx:id="tienlen" layoutX="71.0" layoutY="422.0" mnemonicParsing="false" onAction="#tienlen" prefHeight="50.0" prefWidth="110.0" styleClass="selectTienLenBtn" stylesheets="@MenuDes.css" text="PLAY" textFill="WHITE" />
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2">
+                     <children>
+                        <Label alignment="CENTER" layoutX="93.0" layoutY="525.0" prefHeight="73.0" prefWidth="220.0" style="-fx-font-weight: BOLD; -fx-font-style: italic;" text="CHOOSE GAME" textFill="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="525.0">
+                           <font>
+                              <Font size="30.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+               </children>
+            </GridPane>
+         </center>
+      </BorderPane>
+   </children>
+</StackPane>

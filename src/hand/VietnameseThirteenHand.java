@@ -1,0 +1,265 @@
+package hand;
+import java.util.*;
+
+import card.Card;
+public class VietnameseThirteenHand extends Hand {
+	private static String STRAIGHT3 = "3-card straight", STRAIGHT4 ="4-card straight",
+		STRAIGHT5="5-card straight",STRAIGHT6="6-card straight",
+		STRAIGHT7="7-card straight",STRAIGHT8="8-card straight",
+		STRAIGHT9="9-card straight",STRAIGHT10="10-card straight",
+		STRAIGHT11="11-card straight",STRAIGHT12="12-card straight",
+		STRAIGHT13="13-card straight";	
+	private static String SINGLE="single", PAIR="pair", THREEOFAKIND="three of a kind",
+			FOUROFAKIND="four of a kind";
+	private ArrayList<ArrayList<Card>> buckets = new ArrayList<>();
+	private boolean bucketsRight = false;
+	public VietnameseThirteenHand(){
+		super();
+		init();
+	}
+	public VietnameseThirteenHand(Card c){
+		super(c);
+		init();
+		createBucket();
+	}
+	public VietnameseThirteenHand(ArrayList<Card> v){
+		super(v);
+		init();
+		createBucket();
+	}
+	
+	public static void init(){
+		handTypes.put(SINGLE,SINGLE); handTypes.put(PAIR,PAIR);
+		handTypes.put(THREEOFAKIND,THREEOFAKIND);
+		handTypes.put(FOUROFAKIND,FOUROFAKIND);
+
+		// straights
+		handTypes.put(STRAIGHT3,STRAIGHT3); handTypes.put(STRAIGHT4,STRAIGHT4);
+		handTypes.put(STRAIGHT5,STRAIGHT5); handTypes.put(STRAIGHT6,STRAIGHT6);
+		handTypes.put(STRAIGHT7,STRAIGHT7); handTypes.put(STRAIGHT8,STRAIGHT8);
+		handTypes.put(STRAIGHT9,STRAIGHT9); handTypes.put(STRAIGHT10,STRAIGHT10);
+		handTypes.put(STRAIGHT11,STRAIGHT11); handTypes.put(STRAIGHT12,STRAIGHT12);
+		handTypes.put(STRAIGHT13,STRAIGHT13); 		 
+		
+	}
+	private void createBucket() {
+		int size = Card.VALUEVALUES.size();
+		for (int i = 0; i < size; i++) {
+            buckets.add(new ArrayList<Card>());
+        }
+	}
+	private void clearBucket() {
+		int size = Card.VALUEVALUES.size();
+		for (int i = 0; i < size; i++) {
+            buckets.get(i).clear();
+        }
+	}
+	private ArrayList<ArrayList<Card>> getBuckets(){
+		if(buckets.size()==0) createBucket();
+		if (bucketsRight) return buckets;
+		clearBucket();
+		Card temp;
+		for(int i=0;i<cardCount();i++){
+			temp = getCard(i);
+			buckets.get(temp.getValueValue()).add(temp);
+		}
+		return buckets;
+	}
+	public String getHandType(Hand h){
+		String type="INVALID";
+		if(isSingle(h)) type = SINGLE;
+		else if(isPair(h)) type = PAIR;
+		else if(isThreeOfAKind(h)) type = THREEOFAKIND;
+		else if(isFourOfAKind(h)) type = FOUROFAKIND;
+		else if( Hand.isStraight(h)){
+			switch(h.cardCount()){
+				 case 3: type = STRAIGHT3; break;
+				 case 4: type = STRAIGHT4; break;
+				 case 5: type = STRAIGHT5; break;
+				 case 6: type = STRAIGHT6; break;
+				 case 7: type = STRAIGHT7; break;
+				 case 8: type = STRAIGHT8; break;
+				 case 9: type = STRAIGHT9; break;
+				 case 10: type = STRAIGHT10; break;
+				 case 11: type = STRAIGHT11; break;
+				 case 12: type = STRAIGHT12; break;
+				 case 13: type = STRAIGHT13; break;				 
+			}
+		}
+		return type;
+	}
+	public void addCard(Card c){
+		super.addCard(c);
+		bucketsRight = false;
+	}
+	public Card removeCard(int i){//ham nay voi ham sau cai thien dc *note
+		bucketsRight = false;
+		return (Card) cards.remove(i);
+	}
+	public Card removeCard(Card c){
+		bucketsRight = false;
+		cards.remove(c);
+		return c;
+	}
+	public void removeCards(Hand h){// trong co ve trung vs cai duoi *note
+		for(int i=0;i<h.cardCount();i++)
+			cards.remove(h.getCard(i));
+		bucketsRight = false;
+	}
+	public void clearHand(){
+		bucketsRight = false;
+		cards.clear();
+	}
+	
+
+	public int evaluateHand(){// return the value of the highest card
+		int val;
+		if(cardCount() == 0) val = 0;
+		else val = getHighestCard(this).evaluateCard();
+		return val; 
+	}
+	
+
+
+	public boolean canBeatHand(Hand a, Hand b){
+		if(!sameHandType(a,b)) return false; // make sure they are of same type
+		if(isLess(a,b)) return false; // make sure that b > a
+		return true;
+	}//*note
+	public boolean sameHandType(Hand a, Hand b){
+		return getHandType(a) == getHandType(b);
+	}
+	public void sort(){
+		ArrayList<Hand> v = new ArrayList<Hand>();
+		for(int i =0;i<cardCount();i++){
+			Hand h = new VietnameseThirteenHand();
+			v.add(h);
+			h.addCard(getCard(i));
+		}
+		cards.clear();
+		quickSort(v);
+		for(int i=0;i<v.size();i++)
+			addCard(((Hand)v.get(i)).getCard(0));
+	}
+
+	public int compareTo(Hand o){
+		if(!sameHandType(this,o)) return -1;
+		if(evaluateHand() == o.evaluateHand()) return 0;
+		if(evaluateHand() > o.evaluateHand()) return 1;
+		return -1;
+	}
+	public ArrayList<VietnameseThirteenHand> getPossibleHands(){
+		// create single-card hands
+		ArrayList<VietnameseThirteenHand> hands = new ArrayList<VietnameseThirteenHand>();
+		hands.add(new VietnameseThirteenHand());
+		hands.addAll(getPossibleSingles());
+		hands.addAll(getPossibleFours());
+		hands.addAll(getPossiblePairs());
+		hands.addAll(getPossibleStraightsAlt());
+		// create pairs
+		return hands;
+	}
+
+	public ArrayList<VietnameseThirteenHand> getPossibleStraightsAlt(){
+		ArrayList<VietnameseThirteenHand> ret = new ArrayList<VietnameseThirteenHand>();
+		for(int i = 0; i<Card.VALUEVALUES.size();i++){
+			VietnameseThirteenHand newhand = new VietnameseThirteenHand();
+			tryPossibleStraight(i,1,ret,newhand);
+		}
+		return ret;		
+	}	
+	public void tryPossibleStraight(int cur, int numb, ArrayList<VietnameseThirteenHand> ret, VietnameseThirteenHand curHand){
+		ArrayList<Card> temp = getBuckets().get(cur);
+		if(temp.size()==0||cur ==12) return ;
+		boolean haveNext = (getBuckets().get(cur+1).size() != 0);
+		if(numb>=3) {
+			if(temp.size()==1) {
+				curHand.addCard(temp.get(0));
+				ret.add((VietnameseThirteenHand)curHand.clone());
+				if(haveNext) tryPossibleStraight(cur+1,numb+1,ret,curHand);
+				return;
+			}
+			else{
+				for(int i = 0; i < temp.size(); i++) {
+					VietnameseThirteenHand newHand = (VietnameseThirteenHand) curHand.clone();
+					newHand.addCard(temp.get(i));
+					ret.add((VietnameseThirteenHand)newHand.clone());
+					if(haveNext) tryPossibleStraight(cur+1,numb+1,ret,newHand);
+				}
+				return;
+			}
+		}
+		if(!haveNext) return;
+		for(int i = 0; i < temp.size(); i++) {
+			VietnameseThirteenHand newHand = (VietnameseThirteenHand) curHand.clone();
+			newHand.addCard(temp.get(i));
+			tryPossibleStraight(cur+1,numb+1,ret,newHand);
+		}
+		return;
+	}
+
+	public ArrayList<VietnameseThirteenHand> getPossibleFours(){
+		ArrayList<Hand> hands=new ArrayList<Hand>();
+		ArrayList<VietnameseThirteenHand> ret= new ArrayList<VietnameseThirteenHand>();
+		String lastValue;
+		Card c;
+		if(cardCount()==0) return ret; 
+		Hand h;
+		hands.addAll(getPossibleSingles());
+		quickSort(hands);
+		h = hands.get(0);
+		lastValue=h.getCard(0).getValue();
+		int count = 1;
+		for(int i =1;i<hands.size();i++){
+			c = (Card) ( hands.get(i)).getCard(0);
+			if(c.getValue() == lastValue){
+				count++;
+				h = new VietnameseThirteenHand();
+				for(int j=0;j<count;j++){
+					h.addCard((Card) ( hands.get(i-j)).getCard(0));	
+				}
+				if(h.cardCount() > 2)//*note
+					ret.add((VietnameseThirteenHand)h);
+			}
+			else{
+				count = 1;
+			}
+			lastValue = c.getValue();
+		}
+		return ret;
+	}
+	
+	public ArrayList<VietnameseThirteenHand> getPossiblePairs(){
+		ArrayList<VietnameseThirteenHand> ret = new ArrayList<VietnameseThirteenHand>();
+		VietnameseThirteenHand h= new VietnameseThirteenHand();
+		getBuckets();
+		for(int i=0;i<buckets.size();i++){
+			if(buckets.get(i).size() < 2) continue;
+			for(int j=0;j<buckets.get(i).size();j++){
+				for(int k=j+1;k<buckets.get(i).size();k++){
+					h= new VietnameseThirteenHand();
+					h.addCard((Card)buckets.get(i).get(j));
+					h.addCard( (Card)buckets.get(i).get(k) );
+					ret.add((VietnameseThirteenHand)h);
+				}
+				
+			}
+		}
+		return ret;
+	}
+	public ArrayList<VietnameseThirteenHand> getPossibleSingles(){
+		ArrayList<VietnameseThirteenHand> hands = new ArrayList<VietnameseThirteenHand>();
+		for(int i =0;i<cardCount();i++){
+			hands.add(new VietnameseThirteenHand(getCard(i))); 
+		}		
+		return hands;
+	}
+
+	public Object clone(){
+		Hand h = new VietnameseThirteenHand();
+		for(int i=0;i<cardCount();i++){
+			h.addCard(getCard(i));
+		}
+		return h;
+	}
+}

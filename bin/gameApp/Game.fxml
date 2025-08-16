@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gameApp.GameController">
+   <bottom>
+      <HBox fx:id="currentHandBox" prefHeight="114.0" prefWidth="1172.0" style="-fx-background-color: LIGHTBLUE;" BorderPane.alignment="BOTTOM_CENTER" />
+   </bottom>
+   <center>
+      <HBox fx:id="playHandBox" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: GREEN;" BorderPane.alignment="CENTER" />
+   </center>
+   <right>
+      <VBox alignment="CENTER" prefHeight="686.0" prefWidth="184.0" spacing="20.0" style="-fx-background-color: ORANGE;" BorderPane.alignment="CENTER">
+         <children>
+            <Button fx:id="submit" mnemonicParsing="false" onAction="#submitDo" prefHeight="31.0" prefWidth="67.0" text="Submit" visible="false" />
+            <Button fx:id="skip" mnemonicParsing="false" onAction="#onSkipDo" prefHeight="31.0" prefWidth="67.0" text="Skip" visible="false" />
+            <Label fx:id="graphics" alignment="CENTER" contentDisplay="CENTER" prefHeight="21.0" prefWidth="197.0" style="-fx-background-color: LIGHTYELLOW;" text="GRAPHICS" />
+            <Button fx:id="basicButton" mnemonicParsing="false" onAction="#onBasicDo" prefHeight="31.0" prefWidth="208.0" text="Basic" />
+            <Button id="startBtn" fx:id="advancedButton" mnemonicParsing="false" onAction="#onAdvancedDo" prefHeight="31.0" prefWidth="197.0" text="Advanced" />
+            <ComboBox fx:id="numHuman" prefHeight="31.0" prefWidth="211.0" promptText="Number of players" />
+         </children>
+      </VBox>
+   </right>
+</BorderPane>
